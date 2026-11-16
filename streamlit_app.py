@@ -42,7 +42,7 @@ st.markdown('--- \n --- \n<br>', unsafe_allow_html=True)
 df = pd.read_csv('df_fit.csv')
 df.drop(columns=['ID'], inplace=True)
 
-df_parquet = pl.scan_parquet('ignore_CO2_EU_vehicle_data_18102026_complete_clean.parquet')
+df_parquet = pl.read_parquet('ignore_CO2_EU_vehicle_data_18102026_complete_clean.parquet')
 
 #####################################################################
 #Información general
