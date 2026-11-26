@@ -33,9 +33,6 @@ with st.expander("Como se limpiaron los datos", expanded=True):
         html_content = file.read()
     components.html(html_content, height=600, scrolling=True)
 
-#st.markdown("- <p style='font-size: 25px; color: orange;'>buenas</p>", unsafe_allow_html=True)
-#st.markdown("- <p style='font-size: 25px; color: orange;'>buenas</p>", unsafe_allow_html=True)
-#st.markdown("- <p style='font-size: 25px; color: orange;'>buenas</p>", unsafe_allow_html=True)
 st.markdown('--- \n --- \n<br>', unsafe_allow_html=True)
 
 # Data loading, 2 different formats. CSV and Parquet. El formato parquet es mas eficiente para grandes conjuntos de datos, ya que es un formato de almacenamiento en columna que permite una compresion y un acceso mas rapido a los datos. El formato csv es un formato de texto plano que puede ser mas facil de leer y manipular, pero puede ser menos eficiente para grandes conjuntos de datos.
