@@ -39,7 +39,9 @@ st.markdown('--- \n --- \n<br>', unsafe_allow_html=True)
 df = pd.read_csv('df_fit.csv')
 df.drop(columns=['ID'], inplace=True)
 
-df_parquet = pl.read_parquet('ignore_CO2_EU_vehicle_data_18102026_complete_clean.parquet')
+# Comento esta línea porque sinó me satura la RAM y empieza a hacer spill. 
+# Debo de buscar como solucionarlo. 07/12/2026.  
+#df_parquet = pl.read_parquet('ignore_CO2_EU_vehicle_data_18102026_clean.parquet')
 
 #####################################################################
 #Información general
