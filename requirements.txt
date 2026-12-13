@@ -1,3 +1,4 @@
+nbconvert
 numpy
 pandas
 polars
@@ -8,5 +9,6 @@ altair
 matplotlib
 seaborn
 scikit-learn
+psutil
 rapidfuzz
 ollama
