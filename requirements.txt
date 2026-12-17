@@ -12,3 +12,4 @@ scikit-learn
 psutil
 rapidfuzz
 ollama
+requests
