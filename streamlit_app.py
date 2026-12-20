@@ -9,18 +9,19 @@ import duckdb
 
 import streamlit.components.v1 as components
 
+csv_file = "ignore_CO2_EU_vehicle_data_18102026_clean.csv"
+parquet_file = "ignore_CO2_EU_vehicle_data_18102026_clean.parquet"
 #st.set_option('deprecation.showPyplotGlobalUse', False) # Eliminamos los warnings
 
 
 
+st.markdown("<h1 style='text-align: center; color: skyblue;'>Evolución de los vehículos <br> (Unión Europea)</h1>", unsafe_allow_html=True)
 st.markdown("<p style='font-size: 10px;'>Los datos utilizados para este proyecto, son oficial de la Union Europea. <a href='https://www.eea.europa.eu/en/datahub/datahubitem-view/fa8b1229-3db6-495d-b18e-9c9b3267c02b'>Datos</a></p>", unsafe_allow_html=True)
-st.markdown("<h1 style='text-align: center; color: skyblue;'>Emisiones de CO2 en vehiculos</h1>", unsafe_allow_html=True)
 st.markdown("<br>", unsafe_allow_html=True)
 
-#
-st.markdown("<p style='font-size: 17px; color: whitebone;'>&nbsp;&nbsp;&nbsp; El <strong>calentamiento global</strong> es un tema mundial. Los gases de efecto invernadero es una de las causas, y segun la union europea, la principal.</p>", unsafe_allow_html=True)
-st.markdown("<p style='font-size: 17px; color: whitebone;'>&nbsp;&nbsp;&nbsp; El <strong>CO2</strong>, dióxido de carbono, es el gas que emiten los vehiculos que utilizan combustible fosil y donde la UE hace hincapié en reducir estas emisiones.</p>", unsafe_allow_html=True)
-st.markdown("<p style='font-size: 12px; color: whitebone;'>Estos son los objetivos. <a href='https://www.europarl.europa.eu/topics/es/article/20180920STO14027/reducir-las-emisiones-de-los-automoviles-nuevos-objetivos-de-co2'>Datos UE</a></p>", unsafe_allow_html=True)
+st.markdown("<p style='font-size: 20px;'>&nbsp&nbsp&nbsp Describiré y analizaré la evolución de los vehículos registrados en la Unión Europea utilizando datos oficiales</p>", unsafe_allow_html=True)
+# st.markdown("<p style='font-size: 17px; color: whitebone;'>&nbsp;&nbsp;&nbsp; El <strong>CO2</strong>, dióxido de carbono, es el gas que emiten los vehiculos que utilizan combustible fosil y donde la UE hace hincapié en reducir estas emisiones.</p>", unsafe_allow_html=True)
+# st.markdown("<p style='font-size: 12px; color: whitebone;'>Estos son los objetivos. <a href='https://www.europarl.europa.eu/topics/es/article/20180920STO14027/reducir-las-emisiones-de-los-automoviles-nuevos-objetivos-de-co2'>Datos UE</a></p>", unsafe_allow_html=True)
 
 with st.expander("EU objetives 01/02/2026"): 
     Col1, Col2, Col3 = st.columns([1, 2, 1])
@@ -47,8 +48,8 @@ df.drop(columns=['ID'], inplace=True)
 #Información general
 
 st.markdown("<p style='font-size: 25px; text-align: center;'>Informacion general de los datos</p>", unsafe_allow_html=True)
-st.dataframe(df_parquet.describe())
-#st.dataframe(df.describe())
+#@st.cache_data(show_spinner="Consultando Parquet con DuckDB...")
+
 
 #Distribucion de las variables
 fig, ax = plt.subplots(figsize=(15, 10))
